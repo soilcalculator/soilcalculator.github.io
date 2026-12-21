@@ -11,8 +11,9 @@ body{margin:0;background:var(--sand);color:var(--ink);
  line-height:1.65;font-size:16.5px}
 .wrap{max-width:940px;margin:0 auto;padding:0 16px}
 .topbar{position:sticky;top:0;z-index:20;background:#fffdf7;border-bottom:3px solid var(--teal);box-shadow:0 2px 10px rgba(7,51,47,.12)}
-.topbar-in{display:flex;align-items:center;gap:12px;padding:10px 0;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.12rem;text-decoration:none;color:var(--teal-d);letter-spacing:-.01em}
+.topbar-in{display:flex;align-items:center;gap:12px;padding:6px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;text-decoration:none;flex:0 0 auto}
+.brand img{height:54px;width:auto;display:block}
 .topbar nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
 .topbar nav a{text-decoration:none;color:var(--teal);font-weight:700;font-size:.9rem;padding:6px 11px;border-radius:999px}
 .topbar nav a:hover,.topbar nav a:focus-visible{background:var(--clay);color:#fff}
@@ -99,12 +100,14 @@ input:focus,select:focus{outline:3px solid rgba(180,74,34,.35);border-color:var(
 .guide-card span{color:var(--muted);font-weight:400;font-size:.94rem}
 .guide-card:hover{border-left-color:var(--clay)}
 footer{background:#4a2613;color:#f0ddc9;padding:34px 0 30px;margin-top:10px;border-top:6px solid var(--clay)}
-footer .foot-brand{font-weight:800;color:#fff;font-size:1.05rem;margin-bottom:6px}
+footer .foot-brand{margin:0 0 10px}
+.foot-logo{display:inline-block;background:var(--surface);border-radius:12px;padding:8px 14px;line-height:0}
+.foot-logo img{height:64px;width:auto}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0}
 footer nav a{color:#fdf3e3;text-decoration:none;font-weight:600;font-size:.94rem}
 footer nav a:hover{text-decoration:underline}
 footer .muted{color:#d8bfa3}
-@media (max-width:560px){.card{padding:18px 15px}.toggle{margin-left:0}}
+@media (max-width:560px){.card{padding:18px 15px}.toggle{margin-left:0}.brand img{height:46px}.topbar nav a{padding:5px 8px;font-size:.86rem}}
 @media print{.topbar,footer,.btnrow,.presets,.toggle,.area .remove{display:none!important}
  body{background:#fff}.card{box-shadow:none;border:0}.results{background:#fff;color:#000;border:1.5px solid #999}
  .results h3,.res .v{color:#000}.res .k,.res .s,.results .note{color:#333}}
