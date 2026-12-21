@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soil Calculator – Free Topsoil Calculator for Bags, Cubic Yards & Tonnes</title>
+<meta name="description" content="Free soil calculator and topsoil calculator: enter your bed or lawn size and depth to get cubic yards, cubic metres, tonnes, US tons and bag counts, plus a bags-vs-bulk cost comparison.">
+<link rel="canonical" href="https://soilcalculator.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Soil Calculator – Free Topsoil Calculator for Bags, Cubic Yards & Tonnes">
+<meta property="og:description" content="Free soil calculator and topsoil calculator: enter your bed or lawn size and depth to get cubic yards, cubic metres, tonnes, US tons and bag counts, plus a bags-vs-bulk cost comparison.">
+<meta property="og:url" content="https://soilcalculator.github.io/">
+<meta property="og:site_name" content="Soil Calculator">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Soil Calculator – Free Topsoil Calculator for Bags, Cubic Yards & Tonnes">
+<meta name="twitter:description" content="Free soil calculator and topsoil calculator: enter your bed or lawn size and depth to get cubic yards, cubic metres, tonnes, US tons and bag counts, plus a bags-vs-bulk cost comparison.">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much topsoil do I need for 100 square feet?","acceptedAnswer":{"@type":"Answer","text":"At 4 inches deep: 100 x 4 / 12 = 33.3 cubic feet = 1.23 cubic yards (0.94 m3), so order about 1.4 cubic yards with a settling allowance. At 6 inches it is 1.85 cubic yards net, about 2 cubic yards ordered."}},
+{"@type":"Question","name":"How many bags of soil are in a cubic yard?","acceptedAnswer":{"@type":"Answer","text":"About 36 x 40 lb bags (roughly 0.75 cu ft each), 27 x 1 cu ft bags, 18 x 1.5 cu ft bags, or 14 x 2 cu ft bags."}},
+{"@type":"Question","name":"How much does 1 cubic yard of topsoil weigh?","acceptedAnswer":{"@type":"Answer","text":"Roughly 2,000-2,600 lb (1.0-1.3 US tons) depending on moisture: about 2,025 lb dry and screened, about 2,376 lb for a typical moist load."}},
+{"@type":"Question","name":"How many tonnes is 1 cubic metre of topsoil?","acceptedAnswer":{"@type":"Answer","text":"About 1.2 tonnes dry and screened, about 1.4 tonnes moist. A UK bulk bag of roughly 0.7 m3 therefore weighs around 850-1,000 kg when moist."}},
+{"@type":"Question","name":"How deep should topsoil be for a new lawn?","acceptedAnswer":{"@type":"Answer","text":"4-6 inches (10-15 cm) of topsoil over loosened subsoil for seed or turf. For topdressing an existing lawn, only 1/4-1/2 inch at a time."}},
+{"@type":"Question","name":"Does topsoil settle after spreading?","acceptedAnswer":{"@type":"Answer","text":"Yes, expect 10-20% settling as air pockets collapse. Add a 10% allowance for most jobs and 15-20% for deep raised beds."}}
+]}
+</script>
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+<a class="brand" href="index.html" aria-label="Soil Calculator home"><svg width="27" height="27" viewBox="0 0 24 24" aria-hidden="true"><path fill="#e08a5a" d="M2 15c3-1.6 6-2.4 10-2.4S19 13.4 22 15v3.2c0 .9-.7 1.6-1.6 1.6H3.6C2.7 19.8 2 19.1 2 18.2Z"/><path fill="#7fc8bc" d="M12 12.6c0-3.4-2-5.6-5.2-6.2.2 3.4 2 5.6 5.2 6.2Zm0 0c0-4 2.4-6.6 6-7.2-.2 4-2.4 6.6-6 7.2Z"/></svg>Soil Calculator</a>
+<nav aria-label="Main"><a href="index.html">Calculator</a><a href="how-much-topsoil-do-i-need.html">How Much?</a><a href="topsoil-coverage-chart.html">Coverage Chart</a><a href="topsoil-cost.html">Cost</a><a href="how-deep-should-topsoil-be.html">Depth Guide</a><a href="topsoil-for-raised-beds-and-lawn.html">Raised Beds &amp; Lawn</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+</div></header>
+<section class="hero"><div class="wrap">
+<h1>Soil Calculator <span class="hl">&amp; Free Topsoil Calculator</span></h1>
+<p class="lede">Work out exactly how much soil to order — cubic yards, cubic metres, tonnes, US tons and bags — for raised beds, lawns and garden borders, in US or metric units. Free, no sign-up.</p>
+</div></section>
+<main><div class="wrap">
+
+<section class="card" aria-label="Soil and topsoil calculator">
+<div class="calc-head"><h2>Free topsoil calculator</h2>
+<div class="toggle" role="group" aria-label="Units">
+<button type="button" id="unit-us" aria-pressed="true">US (ft / in)</button>
+<button type="button" id="unit-metric" aria-pressed="false">Metric (m / cm)</button>
+</div></div>
+<p class="muted">Add every bed, lawn section or raised bed, pick a depth (or tap a preset), and get cubic yards, cubic metres, tonnes, US tons and bag counts &mdash; plus a bags-vs-bulk cost comparison at your own prices. The example below is a 20 &times; 10 ft area at 4 inches deep.</p>
+<div class="presets" aria-label="Depth presets">
+<button type="button" data-preset="topdress">Lawn topdressing &middot; &frac12; in / 1.5 cm</button>
+<button type="button" data-preset="newlawn">New lawn &middot; 4 in / 10 cm</button>
+<button type="button" data-preset="garden">Garden bed &middot; 6 in / 15 cm</button>
+<button type="button" data-preset="raised">Raised bed fill &middot; 12 in / 30 cm</button>
+</div>
+<div id="areas"></div>
+<button type="button" class="btn ghost" id="add-area">+ Add another area</button>
+<div class="grid" style="margin-top:18px">
+<div class="field"><label for="soil-type">Soil type <span class="hint">(affects weight)</span></label>
+<select id="soil-type">
+<option value="dry">Dry screened topsoil</option>
+<option value="moist" selected>Moist topsoil (typical delivered load)</option>
+<option value="garden">Garden soil / compost mix</option>
+<option value="sandy">Sandy soil</option>
+</select></div>
+<div class="field"><label for="waste">Settling / waste allowance (%)</label>
+<input id="waste" type="number" inputmode="decimal" min="0" step="any" value="10"></div>
+<div class="field"><label for="bag-size">Bag size</label>
+<select id="bag-size">
+<option value="bag40lb">US 40 lb bag (approx. 0.75 cu ft)</option>
+<option value="bag1">1 cu ft bag</option>
+<option value="bag15" selected>1.5 cu ft bag</option>
+<option value="bag2">2 cu ft bag</option>
+<option value="bag25l">25 litre bag</option>
+<option value="bag50l">50 litre bag</option>
+<option value="bulkbag">UK bulk bag (approx. 0.7 m&sup3;)</option>
+</select></div>
+<div class="field"><label for="currency">Currency</label>
+<select id="currency"><option value="$" selected>$ USD</option><option value="&pound;">&pound; GBP</option><option value="&euro;">&euro; EUR</option></select></div>
+<div class="field"><label for="bag-price">Price per bag</label>
+<input id="bag-price" type="number" inputmode="decimal" min="0" step="any" value="9"></div>
+<div class="field"><label for="bulk-price" id="bulk-price-label">Loose bulk price (per cu yd)</label>
+<input id="bulk-price" type="number" inputmode="decimal" min="0" step="any" value="45"></div>
+<div class="field"><label for="delivery">Bulk delivery fee</label>
+<input id="delivery" type="number" inputmode="decimal" min="0" step="any" value="65"></div>
+</div>
+<div class="results" aria-live="polite">
+<h3>You need to order</h3>
+<div class="res-grid">
+<div class="res"><div class="k">Total area</div><div class="v" id="r-area">0 sq ft</div><div class="s" id="r-area-s"></div></div>
+<div class="res"><div class="k">Order volume</div><div class="v" id="r-volume">0 cu yd</div><div class="s" id="r-volume-s"></div></div>
+<div class="res"><div class="k">Also equals</div><div class="v" id="r-volume2">0 cu ft</div><div class="s" id="r-volume2-s"></div></div>
+<div class="res"><div class="k">Approx. weight</div><div class="v" id="r-weight">0 US tons</div><div class="s" id="r-weight-s"></div></div>
+<div class="res"><div class="k">Bags needed</div><div class="v" id="r-bags">0 bags</div><div class="s" id="r-bags-s"></div></div>
+<div class="res"><div class="k">Bags cost</div><div class="v" id="r-bagcost">$0.00</div><div class="s">at your bag price</div></div>
+<div class="res"><div class="k">Loose bulk cost</div><div class="v" id="r-bulkcost">$0.00</div><div class="s">incl. delivery fee</div></div>
+</div>
+<p class="note" id="r-net"></p>
+<p class="note"><strong id="r-verdict"></strong></p>
+</div>
+<div class="summary" id="summary" aria-label="Order summary"></div>
+<div class="btnrow">
+<button type="button" class="btn clay" id="copy-summary">Copy summary</button>
+<button type="button" class="btn ghost" id="print-summary">Print</button>
+</div>
+</section>
+
+<section class="card prose">
+<h2>How much soil do I need? The formula</h2>
+<p>Every soil calculator &mdash; including this free topsoil calculator &mdash; is doing one simple sum: <strong>volume = area &times; depth</strong>. The mistakes happen in the units. Depth is usually measured in inches or centimetres while area is in square feet or square metres, and suppliers then sell the answer back to you in cubic yards, cubic metres, tonnes or bags. Work through it once and you can check any quote yourself:</p>
+<div class="formula">
+<p>US: cubic feet = length (ft) &times; width (ft) &times; depth (in) &divide; 12 &nbsp;&rarr;&nbsp; cubic yards = cubic feet &divide; 27</p>
+<p>Metric: cubic metres = length (m) &times; width (m) &times; depth (cm) &divide; 100</p>
+<p>Conversions: 1 cubic yard = 27 cubic feet = 0.765 m&sup3; &nbsp;|&nbsp; 1 m&sup3; = 1.31 cubic yards = 1,000 litres</p>
+</div>
+<p>For a circle (a round bed or tree ring), area = &pi; &times; radius&sup2;, where the radius is half the diameter. For a triangle, area = base &times; height &divide; 2. If your garden is an L-shape or has several separate beds, split it into rectangles, work out each one, and add them together &mdash; or just add another area in the calculator above, each with its own depth. Finally, add a settling allowance: loose soil compacts by roughly 10&ndash;20% once it is spread, watered and walked on, which is why the calculator adds 10% by default. Ordering the exact net volume almost always leaves you short.</p>
+
+<h2>Topsoil coverage chart: how far does 1 cubic yard go?</h2>
+<p>One cubic yard of soil covers 324 square feet at 1 inch deep, so coverage at any depth is simply <strong>324 &divide; depth in inches</strong>. In metric, one cubic metre covers <strong>100 &divide; depth in centimetres</strong> square metres. That gives the quick-reference chart below &mdash; the full version, including bag coverage, is on our <a href="topsoil-coverage-chart.html">topsoil coverage chart</a> page.</p>
+<div class="tablewrap"><table>
+<caption>Coverage of 1 cubic yard and 1 cubic metre of topsoil by depth</caption>
+<thead><tr><th>Depth</th><th>1 cu yd covers</th><th>Depth</th><th>1 m&sup3; covers</th><th>Typical use</th></tr></thead>
+<tbody>
+<tr><td>1 in</td><td>324 sq ft</td><td>2.5 cm</td><td>40 m&sup2;</td><td>Levelling / topdressing</td></tr>
+<tr><td>2 in</td><td>162 sq ft</td><td>5 cm</td><td>20 m&sup2;</td><td>Refreshing a bed</td></tr>
+<tr><td>3 in</td><td>108 sq ft</td><td>7.5 cm</td><td>13.3 m&sup2;</td><td>Shallow planting</td></tr>
+<tr><td>4 in</td><td>81 sq ft</td><td>10 cm</td><td>10 m&sup2;</td><td>New lawn base</td></tr>
+<tr><td>6 in</td><td>54 sq ft</td><td>15 cm</td><td>6.7 m&sup2;</td><td>Garden / vegetable bed</td></tr>
+<tr><td>12 in</td><td>27 sq ft</td><td>30 cm</td><td>3.3 m&sup2;</td><td>Raised bed fill</td></tr>
+</tbody></table></div>
+<p>So if a supplier quotes you &ldquo;one yard&rdquo; for a 20 &times; 10 ft bed (200 sq ft) at 4 inches, you already know it is not enough: at 4 inches a yard only covers 81 sq ft, so you need about 2.5 cubic yards before any settling allowance.</p>
+
+<h2>How deep should topsoil be?</h2>
+<p>Depth is where most people over- or under-order. Topdressing an existing lawn needs only &frac14;&ndash;&frac12; inch (about 1&ndash;1.5 cm) worked into the grass &mdash; any more and you smother it. A brand-new lawn wants 4&ndash;6 inches (10&ndash;15 cm) of decent topsoil under the seed or turf so roots have somewhere to go. Vegetable and flower beds do well with 6&ndash;12 inches (15&ndash;30 cm) of good soil, and a raised bed is simply filled to near the top, often 12 inches or more, although you can fill the bottom half with cheaper material, logs or compost and reserve the best soil for the top. Our <a href="how-deep-should-topsoil-be.html">depth guide</a> goes through each case, and <a href="topsoil-for-raised-beds-and-lawn.html">topsoil for raised beds and lawn</a> has worked quantities for common bed and lawn sizes.</p>
+
+<h2>Worked examples</h2>
+<h3>Example 1: garden bed 20 &times; 10 ft, 4 inches deep</h3>
+<p>Area = 200 sq ft. Volume = 200 &times; 4 &divide; 12 = 66.7 cubic feet = <strong>2.47 cubic yards</strong> (1.89 m&sup3;). Add 10% for settling and you should order about <strong>2.72 cubic yards</strong>. As moist topsoil that weighs roughly 3.2 US tons (2.9 tonnes). In 1.5 cu ft bags that is 49 bags &mdash; a strong hint that a loose bulk load will be far cheaper. This is the example prefilled in the calculator.</p>
+<h3>Example 2: raised bed 8 &times; 4 ft, 12 inches deep</h3>
+<p>Area = 32 sq ft. Volume = 32 &times; 12 &divide; 12 = 32 cubic feet = <strong>1.19 cubic yards</strong> (0.91 m&sup3;, about 906 litres) before settling. That is 22 bags of 1.5 cu ft garden soil, or roughly one UK bulk bag (about 0.7 m&sup3;) plus a few small bags. Because raised-bed soil settles noticeably in the first season, fill it slightly mounded and expect to top up.</p>
+<h3>Example 3: topdressing a 1,000 sq ft lawn at &frac12; inch</h3>
+<p>Volume = 1,000 &times; 0.5 &divide; 12 = 41.7 cubic feet = <strong>1.54 cubic yards</strong> (1.18 m&sup3;). People are often surprised how much soil even a thin layer takes &mdash; and equally surprised that it disappears into the lawn within a couple of weeks as it works down to the roots.</p>
+<h3>Example 4 (metric): 10 &times; 5 m garden, 10 cm deep</h3>
+<p>Volume = 10 &times; 5 &times; 10 &divide; 100 = <strong>5 m&sup3;</strong> (6.54 cubic yards). As moist topsoil at about 1,410 kg/m&sup3; that is roughly 7.0 tonnes, or 8 UK bulk bags of 0.7 m&sup3; once rounded up &mdash; usually a loose tipper load makes more sense at this size.</p>
+
+<h2>How much does topsoil weigh?</h2>
+<p>Suppliers who sell by weight &mdash; tonnes in the UK, US tons in America &mdash; are really selling volume multiplied by density, and density depends mostly on water. Dry, screened topsoil is around 75 lb per cubic foot (about 1,200 kg/m&sup3;); the same soil delivered moist after rain can be 88 lb per cubic foot (about 1,410 kg/m&sup3;) or more. Garden soil and compost mixes are lighter because of the organic matter, around 60 lb per cubic foot (about 960 kg/m&sup3;), while sandy soil is heavier at roughly 95 lb per cubic foot (about 1,520 kg/m&sup3;). The calculator uses exactly those assumptions and states them next to your result. Treat any weight as an estimate within about &plusmn;15%, and if a supplier quotes a very different weight per cubic yard or metre, ask whether their soil is wet, unscreened, or bulked out with subsoil.</p>
+<div class="tablewrap"><table>
+<caption>Typical loose soil densities used by this calculator</caption>
+<thead><tr><th>Soil type</th><th>lb / cu ft</th><th>lb / cu yd</th><th>kg / m&sup3;</th></tr></thead>
+<tbody>
+<tr><td>Dry screened topsoil</td><td>75</td><td>2,025</td><td>1,200</td></tr>
+<tr><td>Moist topsoil (typical load)</td><td>88</td><td>2,376</td><td>1,410</td></tr>
+<tr><td>Garden soil / compost mix</td><td>60</td><td>1,620</td><td>960</td></tr>
+<tr><td>Sandy soil</td><td>95</td><td>2,565</td><td>1,520</td></tr>
+</tbody></table></div>
+
+<h2>Bags vs bulk: which should you buy?</h2>
+<p>Bagged soil is convenient, clean and easy to carry through a house or side gate, but you pay a large premium per cubic foot. A US 40 lb bag holds roughly 0.75 cubic feet, so a single cubic yard is about 36 of those bags; 1.5 cu ft bags bring that down to 18 per yard. In the UK, a &ldquo;bulk bag&rdquo; (dumpy bag) is typically about 0.7 m&sup3; and 700&ndash;900 kg depending on moisture, while small bags are sold as 25 or 50 litres. Loose bulk &mdash; a tipper load tipped on your drive &mdash; is normally the cheapest per unit once you need a cubic yard / metre or more, provided you have access for the truck and somewhere to put the pile. Use the editable prices in the calculator with your local quotes; our <a href="topsoil-cost.html">topsoil cost guide</a> explains typical price ranges and the delivery-fee trap that makes small bulk orders uneconomical.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Forgetting to convert depth.</strong> Multiplying square feet by inches without dividing by 12 overstates the volume twelvefold.</li>
+<li><strong>No settling allowance.</strong> Loose soil compacts 10&ndash;20%. Order the net volume and you will be raking a thin layer and re-ordering.</li>
+<li><strong>Measuring the bed, not the soil.</strong> A raised bed 12 inches tall rarely needs 12 inches of bought soil if the bottom is filled with compost, logs or existing earth &mdash; but a bed on concrete needs the full depth.</li>
+<li><strong>Comparing bags by weight.</strong> A 40 lb bag of wet topsoil contains less volume than a 40 lb bag of dry mix. Compare cubic feet or litres, not pounds.</li>
+<li><strong>Ignoring access.</strong> A cheap loose load is no bargain if it is tipped on the street and you have to barrow it through the house. Sometimes bulk bags lifted over a fence, or small bags, win on effort.</li>
+<li><strong>Buying &ldquo;topsoil&rdquo; that is really subsoil.</strong> Very cheap, heavy, clay-like soil with stones and rubble will set hard. Screened topsoil should be dark, crumbly and mostly stone-free.</li>
+</ul>
+
+<h2>Buying tips</h2>
+<p>Measure twice, then round your order <em>up</em> to the next whole bag or half-yard &mdash; leftover soil is easy to use in pots and borders, while running short mid-job costs a second delivery fee. Ask suppliers whether their cubic yard or metre is loose or compacted, whether the price includes delivery and tax, and how big the truck is. If you are filling a large raised bed, consider a layered fill (branches/logs, then compost, then topsoil on top) to cut cost and improve drainage. And if the soil arrives very wet, let it dry a day or two before spreading; wet soil smears, compacts and is miserable to level.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How much topsoil do I need for 100 square feet?</h3>
+<p>At 4 inches deep: 100 &times; 4 &divide; 12 = 33.3 cubic feet = 1.23 cubic yards (0.94 m&sup3;), so order about 1.4 cubic yards with settling. At 6 inches it is 1.85 cubic yards net, about 2 cubic yards ordered.</p>
+<h3>How many bags of soil are in a cubic yard?</h3>
+<p>About 36 &times; 40 lb bags (roughly 0.75 cu ft each), 27 &times; 1 cu ft bags, 18 &times; 1.5 cu ft bags, or 14 &times; 2 cu ft bags (13.5 exactly, rounded up).</p>
+<h3>How much does 1 cubic yard of topsoil weigh?</h3>
+<p>Roughly 2,000&ndash;2,600 lb (1.0&ndash;1.3 US tons) depending on moisture: about 2,025 lb dry and screened, about 2,376 lb for a typical moist load, less for compost-rich garden soil.</p>
+<h3>How many tonnes is 1 cubic metre of topsoil?</h3>
+<p>About 1.2 tonnes dry and screened, about 1.4 tonnes moist. A UK bulk bag of roughly 0.7 m&sup3; therefore weighs around 850&ndash;1,000 kg when moist, which matches most suppliers&rsquo; stated weights.</p>
+<h3>Is it cheaper to buy soil in bags or bulk?</h3>
+<p>Bulk is almost always cheaper per cubic yard/metre once you need around a yard or more, even after delivery. Bags win for small top-ups, tight access, or when you cannot have a pile tipped. Compare with your own prices in the calculator above.</p>
+<h3>How deep should topsoil be for a new lawn?</h3>
+<p>4&ndash;6 inches (10&ndash;15 cm) of topsoil over loosened subsoil is the usual recommendation for seed or turf. For topdressing an existing lawn, only &frac14;&ndash;&frac12; inch at a time.</p>
+<h3>Does topsoil settle or shrink after spreading?</h3>
+<p>Yes &mdash; expect 10&ndash;20% settling as air pockets collapse and the soil is watered and walked on. That is why this calculator adds a 10% allowance by default; use 15&ndash;20% for deep raised beds.</p>
+<h3>Can I use this calculator for compost, mulch or sand?</h3>
+<p>The volume maths is identical for any loose material. Pick the closest soil type for weight (garden soil/compost mix for compost), and remember mulch is usually sold by the cubic yard or bag with no weight conversion needed.</p>
+
+<div class="guide-grid">
+<a class="guide-card" href="how-much-topsoil-do-i-need.html"><strong>How Much Topsoil Do I Need?</strong><span>Step-by-step measuring, formulas and examples for beds and lawns.</span></a>
+<a class="guide-card" href="topsoil-coverage-chart.html"><strong>Topsoil Coverage Chart</strong><span>How far a yard, a metre and every bag size go at each depth.</span></a>
+<a class="guide-card" href="topsoil-cost.html"><strong>Topsoil Cost: Bags vs Bulk</strong><span>Typical US and UK prices, delivery fees and when bulk wins.</span></a>
+<a class="guide-card" href="how-deep-should-topsoil-be.html"><strong>How Deep Should Topsoil Be?</strong><span>Right depths for lawns, vegetables, flowers and raised beds.</span></a>
+<a class="guide-card" href="topsoil-for-raised-beds-and-lawn.html"><strong>Topsoil for Raised Beds &amp; Lawn</strong><span>Ready-made quantities for common bed sizes and lawn areas.</span></a>
+</div>
+</section>
+
+<script>
+/*CALC-CORE-START*/
+var SoilCalc = (function () {
+  var CUFT_PER_CUYD = 27;
+  var M3_PER_CUFT = 0.028316846592;
+  var LITRES_PER_CUFT = 28.316846592;
+  var LB_PER_KG = 2.2046226218;
+  // Typical loose densities. Real soil varies with moisture and screening;
+  // these are stated assumptions, shown to the user, not guarantees.
+  var DENSITIES = {
+    dry:    { label: "Dry screened topsoil",        lbPerCuFt: 75 },
+    moist:  { label: "Moist topsoil (typical load)", lbPerCuFt: 88 },
+    garden: { label: "Garden soil / compost mix",    lbPerCuFt: 60 },
+    sandy:  { label: "Sandy soil",                   lbPerCuFt: 95 }
+  };
+  var BAG_SIZES = {
+    bag40lb: 0.75,      // US 40 lb topsoil bag, approx. volume
+    bag1: 1,
+    bag15: 1.5,
+    bag2: 2,
+    bag25l: 0.882867,   // 25 litres in cu ft
+    bag50l: 1.765734,   // 50 litres in cu ft
+    bulkbag: 24.7197    // UK bulk bag approx. 0.7 m3 in cu ft
+  };
+  function num(v) {
+    var x = parseFloat(v);
+    return (isFinite(x) && x > 0) ? x : 0;
+  }
+  function areaSqFt(shape, aFt, bFt) {
+    aFt = num(aFt); bFt = num(bFt);
+    if (shape === "circle") { var r = aFt / 2; return Math.PI * r * r; }
+    if (shape === "triangle") return aFt * bFt / 2;
+    return aFt * bFt; // rectangle
+  }
+  // areas: [{shape, aFt, bFt, depthIn}]; all imperial internally.
+  function compute(areas, densityLbPerCuFt, wastePct, bagCuFt) {
+    var area = 0, netCuFt = 0;
+    (areas || []).forEach(function (a) {
+      var ar = areaSqFt(a.shape, a.aFt, a.bFt);
+      area += ar;
+      netCuFt += ar * num(a.depthIn) / 12;
+    });
+    var waste = Math.max(0, num(wastePct));
+    var orderCuFt = netCuFt * (1 + waste / 100);
+    var lb = orderCuFt * num(densityLbPerCuFt);
+    var bag = num(bagCuFt);
+    var bagsExact = bag > 0 ? orderCuFt / bag : 0;
+    return {
+      areaSqFt: area,
+      areaM2: area * 0.09290304,
+      netCuFt: netCuFt,
+      orderCuFt: orderCuFt,
+      cuYd: orderCuFt / CUFT_PER_CUYD,
+      m3: orderCuFt * M3_PER_CUFT,
+      litres: orderCuFt * LITRES_PER_CUFT,
+      lb: lb,
+      kg: lb / LB_PER_KG,
+      usTons: lb / 2000,
+      tonnes: lb / LB_PER_KG / 1000,
+      bagsExact: bagsExact,
+      bags: bagsExact > 0 ? Math.ceil(bagsExact - 1e-9) : 0
+    };
+  }
+  function fmt(n, d) {
+    if (!isFinite(n) || n <= 0) return (0).toFixed(d);
+    var s = n.toFixed(d);
+    if (parseFloat(s) === 0) s = (0).toFixed(d); // never "-0.00"
+    var parts = s.split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return parts.join(".");
+  }
+  return { DENSITIES: DENSITIES, BAG_SIZES: BAG_SIZES, num: num,
+           areaSqFt: areaSqFt, compute: compute, fmt: fmt };
+})();
+/*CALC-CORE-END*/
+
+(function () {
+  var unit = "us"; // "us" | "metric"
+  var areasEl = document.getElementById("areas");
+  var areaCount = 0;
+  var PRESETS = {
+    topdress: { us: 0.5, metric: 1.5 },
+    newlawn:  { us: 4,   metric: 10 },
+    garden:   { us: 6,   metric: 15 },
+    raised:   { us: 12,  metric: 30 }
+  };
+  function el(id) { return document.getElementById(id); }
+  function lenUnit() { return unit === "us" ? "ft" : "m"; }
+  function depthUnit() { return unit === "us" ? "in" : "cm"; }
+
+  function addArea(shape, a, b, depth) {
+    areaCount++;
+    var div = document.createElement("div");
+    div.className = "area";
+    div.innerHTML =
+      '<div class="area-head"><strong>Area <span class="area-num"></span></strong>' +
+      '<button type="button" class="btn ghost small remove">Remove</button></div>' +
+      '<div class="grid">' +
+      '<div class="field"><label>Shape</label><select class="f-shape">' +
+      '<option value="rectangle">Rectangle</option>' +
+      '<option value="circle">Circle</option>' +
+      '<option value="triangle">Triangle</option></select></div>' +
+      '<div class="field"><label class="lab-a">Length</label>' +
+      '<input class="f-a" type="number" inputmode="decimal" min="0" step="any"></div>' +
+      '<div class="field field-b"><label class="lab-b">Width</label>' +
+      '<input class="f-b" type="number" inputmode="decimal" min="0" step="any"></div>' +
+      '<div class="field"><label class="lab-depth">Soil depth</label>' +
+      '<input class="f-depth" type="number" inputmode="decimal" min="0" step="any"></div>' +
+      '</div>';
+    areasEl.appendChild(div);
+    div.querySelector(".f-shape").value = shape || "rectangle";
+    div.querySelector(".f-a").value = a;
+    div.querySelector(".f-b").value = b;
+    div.querySelector(".f-depth").value = depth;
+    div.querySelector(".remove").addEventListener("click", function () {
+      if (areasEl.children.length > 1) { div.remove(); renumber(); calculate(); }
+    });
+    div.addEventListener("input", calculate);
+    div.addEventListener("change", function () { syncLabels(div); calculate(); });
+    syncLabels(div); renumber();
+  }
+  function renumber() {
+    Array.prototype.forEach.call(areasEl.children, function (div, i) {
+      div.querySelector(".area-num").textContent = i + 1;
+      div.querySelector(".remove").style.display =
+        areasEl.children.length > 1 ? "" : "none";
+    });
+  }
+  function syncLabels(div) {
+    var shape = div.querySelector(".f-shape").value;
+    var lu = lenUnit();
+    div.querySelector(".lab-a").textContent =
+      (shape === "circle" ? "Diameter" : shape === "triangle" ? "Base" : "Length") + " (" + lu + ")";
+    div.querySelector(".lab-b").textContent =
+      (shape === "triangle" ? "Height" : "Width") + " (" + lu + ")";
+    div.querySelector(".field-b").style.display = shape === "circle" ? "none" : "";
+    div.querySelector(".lab-depth").textContent = "Soil depth (" + depthUnit() + ")";
+  }
+  function readAreas() {
+    var out = [];
+    Array.prototype.forEach.call(areasEl.children, function (div) {
+      var a = SoilCalc.num(div.querySelector(".f-a").value);
+      var b = SoilCalc.num(div.querySelector(".f-b").value);
+      var d = SoilCalc.num(div.querySelector(".f-depth").value);
+      if (unit === "metric") { a /= 0.3048; b /= 0.3048; d /= 2.54; }
+      out.push({ shape: div.querySelector(".f-shape").value, aFt: a, bFt: b, depthIn: d });
+    });
+    return out;
+  }
+  function money(sym, n) { return sym + SoilCalc.fmt(n, 2); }
+
+  function calculate() {
+    var densityKey = el("soil-type").value;
+    var density = SoilCalc.DENSITIES[densityKey].lbPerCuFt;
+    var bagKey = el("bag-size").value;
+    var r = SoilCalc.compute(readAreas(), density, el("waste").value,
+                             SoilCalc.BAG_SIZES[bagKey]);
+    var f = SoilCalc.fmt;
+    el("r-area").textContent = unit === "us"
+      ? f(r.areaSqFt, 0) + " sq ft" : f(r.areaM2, 1) + " m\u00B2";
+    el("r-area-s").textContent = unit === "us"
+      ? "= " + f(r.areaM2, 1) + " m\u00B2" : "= " + f(r.areaSqFt, 0) + " sq ft";
+    el("r-volume").textContent = unit === "us"
+      ? f(r.cuYd, 2) + " cu yd" : f(r.m3, 2) + " m\u00B3";
+    el("r-volume-s").textContent = unit === "us"
+      ? "= " + f(r.m3, 2) + " m\u00B3" : "= " + f(r.cuYd, 2) + " cu yd";
+    el("r-volume2").textContent = f(r.orderCuFt, 1) + " cu ft";
+    el("r-volume2-s").textContent = "= " + f(r.litres, 0) + " litres";
+    el("r-weight").textContent = unit === "us"
+      ? f(r.usTons, 2) + " US tons" : f(r.tonnes, 2) + " tonnes";
+    el("r-weight-s").textContent = unit === "us"
+      ? f(r.lb, 0) + " lb \u00B7 " + f(r.tonnes, 2) + " tonnes"
+      : f(r.kg, 0) + " kg \u00B7 " + f(r.usTons, 2) + " US tons";
+    el("r-bags").textContent = f(r.bags, 0) + " bags";
+    el("r-bags-s").textContent = el("bag-size").selectedOptions[0].textContent +
+      " (exact " + f(r.bagsExact, 1) + ", rounded up)";
+    el("r-net").textContent = "Net volume before settling/waste: " +
+      f(r.netCuFt / 27, 2) + " cu yd (" + f(r.netCuFt * 0.028316846592, 2) +
+      " m\u00B3). Order figures above include your " +
+      f(SoilCalc.num(el("waste").value), 0) + "% allowance. Weight assumes " +
+      SoilCalc.DENSITIES[densityKey].label.toLowerCase() + " at about " +
+      density + " lb per cu ft (" + f(density * 16.0184634, 0) +
+      " kg/m\u00B3); wet soil weighs more, so confirm with your supplier.";
+
+    var sym = el("currency").value;
+    var bagCost = r.bags * SoilCalc.num(el("bag-price").value);
+    var bulkUnitVol = unit === "us" ? r.cuYd : r.m3;
+    var bulkCost = bulkUnitVol * SoilCalc.num(el("bulk-price").value) +
+                   (r.orderCuFt > 0 ? SoilCalc.num(el("delivery").value) : 0);
+    el("r-bagcost").textContent = money(sym, bagCost);
+    el("r-bulkcost").textContent = money(sym, bulkCost);
+    var verdict = "";
+    if (r.orderCuFt > 0 && bagCost > 0 && bulkCost > 0) {
+      if (bulkCost < bagCost)
+        verdict = "Loose bulk is cheaper here by about " + money(sym, bagCost - bulkCost) +
+                  " \u2014 if you have somewhere for a load to be tipped and can move it.";
+      else if (bagCost < bulkCost)
+        verdict = "Bags are cheaper here by about " + money(sym, bulkCost - bagCost) +
+                  ", and they are easier to carry to the back garden.";
+      else verdict = "Bags and bulk come out about the same at these prices.";
+    }
+    el("r-verdict").textContent = verdict;
+
+    el("summary").textContent =
+      "Soil needed (" + SoilCalc.DENSITIES[densityKey].label + ", incl. " +
+      f(SoilCalc.num(el("waste").value), 0) + "% settling/waste)\n" +
+      "Area: " + f(r.areaSqFt, 0) + " sq ft (" + f(r.areaM2, 1) + " m\u00B2)\n" +
+      "Volume: " + f(r.cuYd, 2) + " cu yd = " + f(r.m3, 2) + " m\u00B3 = " +
+      f(r.orderCuFt, 1) + " cu ft (" + f(r.litres, 0) + " litres)\n" +
+      "Weight (approx.): " + f(r.usTons, 2) + " US tons / " + f(r.tonnes, 2) +
+      " tonnes (" + f(r.lb, 0) + " lb)\n" +
+      "Bags: " + f(r.bags, 0) + " \u00D7 " +
+      el("bag-size").selectedOptions[0].textContent + "\n" +
+      "Cost at my prices: bags " + money(sym, bagCost) + " vs loose bulk " +
+      money(sym, bulkCost) + " incl. delivery";
+  }
+
+  function setUnit(next) {
+    if (next === unit) return;
+    var toMetric = next === "metric";
+    Array.prototype.forEach.call(areasEl.children, function (div) {
+      ["f-a", "f-b"].forEach(function (cls) {
+        var input = div.querySelector("." + cls);
+        var v = SoilCalc.num(input.value);
+        if (v > 0) input.value = Math.round((toMetric ? v * 0.3048 : v / 0.3048) * 100) / 100;
+      });
+      var dep = div.querySelector(".f-depth");
+      var dv = SoilCalc.num(dep.value);
+      if (dv > 0) dep.value = Math.round((toMetric ? dv * 2.54 : dv / 2.54) * 10) / 10;
+      syncLabels(div);
+    });
+    var bulk = el("bulk-price");
+    var bp = SoilCalc.num(bulk.value);
+    if (bp > 0) bulk.value = Math.round(toMetric ? bp / 0.764554858 : bp * 0.764554858);
+    el("bulk-price-label").textContent =
+      "Loose bulk price (per " + (toMetric ? "m\u00B3" : "cu yd") + ")";
+    unit = next;
+    el("unit-us").setAttribute("aria-pressed", String(unit === "us"));
+    el("unit-metric").setAttribute("aria-pressed", String(unit === "metric"));
+    calculate();
+  }
+
+  el("unit-us").addEventListener("click", function () { setUnit("us"); });
+  el("unit-metric").addEventListener("click", function () { setUnit("metric"); });
+  el("add-area").addEventListener("click", function () {
+    addArea("rectangle", "", "", unit === "us" ? 4 : 10);
+    calculate();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".presets button"), function (btn) {
+    btn.addEventListener("click", function () {
+      var preset = PRESETS[btn.getAttribute("data-preset")];
+      Array.prototype.forEach.call(areasEl.children, function (div) {
+        div.querySelector(".f-depth").value = preset[unit];
+      });
+      Array.prototype.forEach.call(document.querySelectorAll(".presets button"),
+        function (b) { b.classList.toggle("active", b === btn); });
+      calculate();
+    });
+  });
+  ["soil-type", "bag-size", "currency"].forEach(function (id) {
+    el(id).addEventListener("change", calculate);
+  });
+  ["waste", "bag-price", "bulk-price", "delivery"].forEach(function (id) {
+    el(id).addEventListener("input", calculate);
+  });
+  el("copy-summary").addEventListener("click", function () {
+    var text = el("summary").textContent;
+    function done() { el("copy-summary").textContent = "Copied!"; 
+      setTimeout(function () { el("copy-summary").textContent = "Copy summary"; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {});
+    }
+  });
+  el("print-summary").addEventListener("click", function () { window.print(); });
+
+  addArea("rectangle", 20, 10, 4); // prefilled example: 20 x 10 ft at 4 in
+  calculate();
+})();
+</script>
+
+</div></main>
+<footer><div class="wrap">
+<p class="foot-brand">Soil Calculator</p>
+<p>A free soil calculator and topsoil calculator for gardeners in the US, UK and beyond. Estimates only — always confirm density, bag size and price with your supplier before ordering.</p>
+<nav aria-label="Guides"><a href="index.html">Soil Calculator</a><a href="how-much-topsoil-do-i-need.html">How Much Topsoil Do I Need?</a><a href="topsoil-coverage-chart.html">Topsoil Coverage Chart</a><a href="topsoil-cost.html">Topsoil Cost</a><a href="how-deep-should-topsoil-be.html">How Deep Should Topsoil Be?</a><a href="topsoil-for-raised-beds-and-lawn.html">Topsoil for Raised Beds &amp; Lawn</a></nav>
+<nav aria-label="Legal"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></nav>
+<p class="muted">&copy; 2026 Soil Calculator. Free to use, no sign-up.</p>
+</div></footer>
+</body>
+</html>
