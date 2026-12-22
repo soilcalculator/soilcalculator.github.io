@@ -114,3 +114,7 @@ footer .muted{color:#d8bfa3}
 @media print{.topbar,footer,.btnrow,.presets,.toggle,.area .remove{display:none!important}
  body{background:#fff}.card{box-shadow:none;border:0}.results{background:#fff;color:#000;border:1.5px solid #999}
  .results h3,.res .v{color:#000}.res .k,.res .s,.results .note{color:#333}}
+
+.results h3{font-size:1.35rem}
+.common-row{cursor:pointer}
+.common-row:hover,.common-row:focus-visible{background:var(--clay-soft);outline:2px solid var(--clay)}

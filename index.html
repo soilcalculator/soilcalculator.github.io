@@ -27,7 +27,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"How much topsoil do I need for 100 square feet?","acceptedAnswer":{"@type":"Answer","text":"At 4 inches deep: 100 x 4 / 12 = 33.3 cubic feet = 1.23 cubic yards (0.94 m3), so order about 1.4 cubic yards with a settling allowance. At 6 inches it is 1.85 cubic yards net, about 2 cubic yards ordered."}},
@@ -68,6 +68,7 @@
 <button type="button" data-preset="newlawn">New lawn &middot; 4 in / 10 cm</button>
 <button type="button" data-preset="garden">Garden bed &middot; 6 in / 15 cm</button>
 <button type="button" data-preset="raised">Raised bed fill &middot; 12 in / 30 cm</button>
+<button type="button" data-preset="paver">Paver sand bedding &middot; 1 in / 2.5 cm</button>
 </div>
 <div id="areas"></div>
 <button type="button" class="btn ghost" id="add-area">+ Add another area</button>
@@ -78,11 +79,16 @@
 <option value="moist" selected>Moist topsoil (typical delivered load)</option>
 <option value="garden">Garden soil / compost mix</option>
 <option value="sandy">Sandy soil</option>
+<option value="sand">Sand (paver / bedding sand)</option>
 </select></div>
+<div class="field"><label for="density">Density (lb per cu ft) <span class="hint">(editable)</span></label>
+<input id="density" type="number" inputmode="decimal" min="0" step="any" value="88"></div>
 <div class="field"><label for="waste">Settling / waste allowance (%)</label>
 <input id="waste" type="number" inputmode="decimal" min="0" step="any" value="10"></div>
 <div class="field"><label for="bag-size">Bag size</label>
 <select id="bag-size">
+<option value="bag05">0.5 cu ft sand bag</option>
+<option value="bag25kg">25 kg sand bag (approx. 0.55 cu ft)</option>
 <option value="bag40lb">US 40 lb bag (approx. 0.75 cu ft)</option>
 <option value="bag1">1 cu ft bag</option>
 <option value="bag15" selected>1.5 cu ft bag</option>
@@ -91,6 +97,8 @@
 <option value="bag50l">50 litre bag</option>
 <option value="bulkbag">UK bulk bag (approx. 0.7 m&sup3;)</option>
 </select></div>
+<div class="field"><label for="custom-bag">Custom bag volume (cu ft) <span class="hint">(optional, overrides bag size)</span></label>
+<input id="custom-bag" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 0.75"></div>
 <div class="field"><label for="currency">Currency</label>
 <select id="currency"><option value="$" selected>$ USD</option><option value="&pound;">&pound; GBP</option><option value="&euro;">&euro; EUR</option></select></div>
 <div class="field"><label for="bag-price">Price per bag</label>
@@ -101,7 +109,7 @@
 <input id="delivery" type="number" inputmode="decimal" min="0" step="any" value="65"></div>
 </div>
 <div class="results" aria-live="polite">
-<h3>You need to order</h3>
+<h3 id="r-headline">You need to order</h3>
 <div class="res-grid">
 <div class="res"><div class="k">Total area</div><div class="v" id="r-area">0 sq ft</div><div class="s" id="r-area-s"></div></div>
 <div class="res"><div class="k">Order volume</div><div class="v" id="r-volume">0 cu yd</div><div class="s" id="r-volume-s"></div></div>
@@ -119,6 +127,11 @@
 <button type="button" class="btn clay" id="copy-summary">Copy summary</button>
 <button type="button" class="btn ghost" id="print-summary">Print</button>
 </div>
+<h3 style="margin-top:26px">Common areas &mdash; bags needed</h3>
+<p class="muted">Tap a row to load that area into the calculator. Figures use your current bag size and settling/waste allowance, and follow the material selected above.</p>
+<div class="tablewrap"><table id="common-table">
+<caption>Common bed and lawn sizes: bags needed by depth</caption>
+<thead id="common-head"></thead><tbody id="common-body"></tbody></table></div>
 </section>
 
 <section class="card prose">
@@ -169,6 +182,7 @@
 <tr><td>Moist topsoil (typical load)</td><td>88</td><td>2,376</td><td>1,410</td></tr>
 <tr><td>Garden soil / compost mix</td><td>60</td><td>1,620</td><td>960</td></tr>
 <tr><td>Sandy soil</td><td>95</td><td>2,565</td><td>1,520</td></tr>
+<tr><td>Sand (paver / bedding)</td><td>100</td><td>2,700</td><td>1,600</td></tr>
 </tbody></table></div>
 
 <h2>Bags vs bulk: which should you buy?</h2>
@@ -203,7 +217,7 @@
 <h3>Does topsoil settle or shrink after spreading?</h3>
 <p>Yes &mdash; expect 10&ndash;20% settling as air pockets collapse and the soil is watered and walked on. That is why this calculator adds a 10% allowance by default; use 15&ndash;20% for deep raised beds.</p>
 <h3>Can I use this calculator for compost, mulch or sand?</h3>
-<p>The volume maths is identical for any loose material. Pick the closest soil type for weight (garden soil/compost mix for compost), and remember mulch is usually sold by the cubic yard or bag with no weight conversion needed.</p>
+<p>Yes &mdash; pick <strong>Sand (paver / bedding sand)</strong> in the soil type menu and the calculator switches to sand density (about 100 lb per cu ft, 1.35 US tons per cubic yard) and a 0.5 cu ft sand bag; a 1-inch bedding layer under pavers is standard. For compost pick the garden soil/compost mix, and remember mulch is usually sold by the cubic yard or bag with no weight conversion needed.</p>
 
 <div class="guide-grid">
 <a class="guide-card" href="how-much-topsoil-do-i-need.html"><strong>How Much Topsoil Do I Need?</strong><span>Step-by-step measuring, formulas and examples for beds and lawns.</span></a>
@@ -227,9 +241,12 @@ var SoilCalc = (function () {
     dry:    { label: "Dry screened topsoil",        lbPerCuFt: 75 },
     moist:  { label: "Moist topsoil (typical load)", lbPerCuFt: 88 },
     garden: { label: "Garden soil / compost mix",    lbPerCuFt: 60 },
-    sandy:  { label: "Sandy soil",                   lbPerCuFt: 95 }
+    sandy:  { label: "Sandy soil",                   lbPerCuFt: 95 },
+    sand:   { label: "Sand (paver / bedding sand)",  lbPerCuFt: 100 }
   };
   var BAG_SIZES = {
+    bag05: 0.5,         // US sand bag
+    bag25kg: 0.551,     // 25 kg sand bag at 100 lb/cu ft
     bag40lb: 0.75,      // US 40 lb topsoil bag, approx. volume
     bag1: 1,
     bag15: 1.5,
@@ -298,7 +315,8 @@ var SoilCalc = (function () {
     topdress: { us: 0.5, metric: 1.5 },
     newlawn:  { us: 4,   metric: 10 },
     garden:   { us: 6,   metric: 15 },
-    raised:   { us: 12,  metric: 30 }
+    raised:   { us: 12,  metric: 30 },
+    paver:    { us: 1,   metric: 2.5 }
   };
   function el(id) { return document.getElementById(id); }
   function lenUnit() { return unit === "us" ? "ft" : "m"; }
@@ -367,10 +385,14 @@ var SoilCalc = (function () {
 
   function calculate() {
     var densityKey = el("soil-type").value;
-    var density = SoilCalc.DENSITIES[densityKey].lbPerCuFt;
+    var density = SoilCalc.num(el("density").value) ||
+                  SoilCalc.DENSITIES[densityKey].lbPerCuFt;
     var bagKey = el("bag-size").value;
-    var r = SoilCalc.compute(readAreas(), density, el("waste").value,
-                             SoilCalc.BAG_SIZES[bagKey]);
+    var customBag = SoilCalc.num(el("custom-bag").value);
+    var bagCuFt = customBag > 0 ? customBag : SoilCalc.BAG_SIZES[bagKey];
+    var bagLabel = customBag > 0 ? "custom " + SoilCalc.fmt(customBag, 2) + " cu ft bag"
+      : el("bag-size").selectedOptions[0].textContent;
+    var r = SoilCalc.compute(readAreas(), density, el("waste").value, bagCuFt);
     var f = SoilCalc.fmt;
     el("r-area").textContent = unit === "us"
       ? f(r.areaSqFt, 0) + " sq ft" : f(r.areaM2, 1) + " m\u00B2";
@@ -388,8 +410,15 @@ var SoilCalc = (function () {
       ? f(r.lb, 0) + " lb \u00B7 " + f(r.tonnes, 2) + " tonnes"
       : f(r.kg, 0) + " kg \u00B7 " + f(r.usTons, 2) + " US tons";
     el("r-bags").textContent = f(r.bags, 0) + " bags";
-    el("r-bags-s").textContent = el("bag-size").selectedOptions[0].textContent +
+    el("r-bags-s").textContent = bagLabel +
       " (exact " + f(r.bagsExact, 1) + ", rounded up)";
+    var bulkOrder = unit === "us"
+      ? Math.ceil(r.cuYd / 0.25 - 1e-9) * 0.25
+      : Math.ceil(r.m3 / 0.25 - 1e-9) * 0.25;
+    el("r-headline").textContent = r.orderCuFt > 0
+      ? "Buy this: " + f(r.bags, 0) + " bags \u2014 or " + f(bulkOrder, 2) +
+        (unit === "us" ? " cu yd" : " m\u00B3") + " loose bulk"
+      : "You need to order";
     el("r-net").textContent = "Net volume before settling/waste: " +
       f(r.netCuFt / 27, 2) + " cu yd (" + f(r.netCuFt * 0.028316846592, 2) +
       " m\u00B3). Order figures above include your " +
@@ -400,8 +429,7 @@ var SoilCalc = (function () {
 
     var sym = el("currency").value;
     var bagCost = r.bags * SoilCalc.num(el("bag-price").value);
-    var bulkUnitVol = unit === "us" ? r.cuYd : r.m3;
-    var bulkCost = bulkUnitVol * SoilCalc.num(el("bulk-price").value) +
+    var bulkCost = bulkOrder * SoilCalc.num(el("bulk-price").value) +
                    (r.orderCuFt > 0 ? SoilCalc.num(el("delivery").value) : 0);
     el("r-bagcost").textContent = money(sym, bagCost);
     el("r-bulkcost").textContent = money(sym, bulkCost);
@@ -418,17 +446,57 @@ var SoilCalc = (function () {
     el("r-verdict").textContent = verdict;
 
     el("summary").textContent =
-      "Soil needed (" + SoilCalc.DENSITIES[densityKey].label + ", incl. " +
+      "Material needed (" + SoilCalc.DENSITIES[densityKey].label + ", incl. " +
       f(SoilCalc.num(el("waste").value), 0) + "% settling/waste)\n" +
       "Area: " + f(r.areaSqFt, 0) + " sq ft (" + f(r.areaM2, 1) + " m\u00B2)\n" +
       "Volume: " + f(r.cuYd, 2) + " cu yd = " + f(r.m3, 2) + " m\u00B3 = " +
       f(r.orderCuFt, 1) + " cu ft (" + f(r.litres, 0) + " litres)\n" +
       "Weight (approx.): " + f(r.usTons, 2) + " US tons / " + f(r.tonnes, 2) +
       " tonnes (" + f(r.lb, 0) + " lb)\n" +
-      "Bags: " + f(r.bags, 0) + " \u00D7 " +
-      el("bag-size").selectedOptions[0].textContent + "\n" +
+      "Bags: " + f(r.bags, 0) + " \u00D7 " + bagLabel + "\n" +
+      "Loose bulk order (rounded up): " + f(bulkOrder, 2) +
+      (unit === "us" ? " cu yd" : " m\u00B3") + "\n" +
       "Cost at my prices: bags " + money(sym, bagCost) + " vs loose bulk " +
       money(sym, bulkCost) + " incl. delivery";
+    buildCommonTable(bagCuFt);
+  }
+
+  function buildCommonTable(bagCuFt) {
+    var sizes = unit === "us" ? [[4,4],[8,4],[10,10],[20,10],[20,20]]
+                              : [[1.2,1.2],[2.4,1.2],[3,3],[6,3],[6,6]];
+    var depths = unit === "us" ? [2,6,12] : [5,15,30];
+    var du = unit === "us" ? "in" : "cm", lu = unit === "us" ? "ft" : "m";
+    var waste = 1 + SoilCalc.num(el("waste").value) / 100;
+    el("common-head").innerHTML = "<tr><th>Area size (tap to load)</th><th>Area</th>" +
+      depths.map(function (d) { return "<th>" + d + " " + du + " deep</th>"; }).join("") + "</tr>";
+    el("common-body").innerHTML = sizes.map(function (sz, i) {
+      var area = sz[0] * sz[1];
+      var cells = depths.map(function (d) {
+        var cuFt = unit === "us" ? area * d / 12 : area * d / 100 / 0.028316846592;
+        var bags = bagCuFt > 0 ? Math.ceil(cuFt * waste / bagCuFt - 1e-9) : 0;
+        return "<td>" + bags + " bags</td>";
+      }).join("");
+      var areaTxt = unit === "us" ? SoilCalc.fmt(area, 0) + " sq ft"
+                                  : SoilCalc.fmt(area, 1) + " m\u00B2";
+      return '<tr class="common-row" data-i="' + i + '" tabindex="0" role="button" ' +
+        'aria-label="Load ' + sz[0] + " by " + sz[1] + " " + lu + ' into the calculator">' +
+        "<td>" + sz[0] + " \u00D7 " + sz[1] + " " + lu + "</td><td>" + areaTxt + "</td>" +
+        cells + "</tr>";
+    }).join("");
+    Array.prototype.forEach.call(el("common-body").querySelectorAll(".common-row"),
+      function (tr) {
+        function load() {
+          var sz = sizes[Number(tr.getAttribute("data-i"))];
+          areasEl.innerHTML = "";
+          addArea("rectangle", sz[0], sz[1], depths[1]);
+          calculate();
+          document.querySelector(".card").scrollIntoView({ behavior: "smooth" });
+        }
+        tr.addEventListener("click", load);
+        tr.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); load(); }
+        });
+      });
   }
 
   function setUnit(next) {
@@ -473,10 +541,21 @@ var SoilCalc = (function () {
       calculate();
     });
   });
-  ["soil-type", "bag-size", "currency"].forEach(function (id) {
+  el("soil-type").addEventListener("change", function () {
+    var key = el("soil-type").value;
+    el("density").value = SoilCalc.DENSITIES[key].lbPerCuFt;
+    if (key === "sand") {
+      el("bag-size").value = unit === "us" ? "bag05" : "bag25kg";
+      el("custom-bag").value = "";
+    } else if (el("bag-size").value === "bag05" || el("bag-size").value === "bag25kg") {
+      el("bag-size").value = "bag15";
+    }
+    calculate();
+  });
+  ["bag-size", "currency"].forEach(function (id) {
     el(id).addEventListener("change", calculate);
   });
-  ["waste", "bag-price", "bulk-price", "delivery"].forEach(function (id) {
+  ["waste", "bag-price", "bulk-price", "delivery", "density", "custom-bag"].forEach(function (id) {
     el(id).addEventListener("input", calculate);
   });
   el("copy-summary").addEventListener("click", function () {
